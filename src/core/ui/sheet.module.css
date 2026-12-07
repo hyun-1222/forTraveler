@@ -18,6 +18,10 @@
   overflow: hidden;
   animation: up 0.18s ease-out;
 }
+.fit {
+  height: auto;
+  max-height: 88dvh;
+}
 @keyframes up {
   from {
     transform: translateY(24px);

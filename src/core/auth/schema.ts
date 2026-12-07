@@ -66,3 +66,12 @@ export const newPasswordSchema = z
     path: ['password_confirm'],
   })
 export type NewPasswordValues = z.output<typeof newPasswordSchema>
+
+/** 설정 > 프로필 수정 (이메일은 읽기 전용이라 빠진다) */
+export const profileSchema = z.object({
+  nickname: nicknameField,
+  country_code: countryField,
+  base_currency: currencyField,
+})
+export type ProfileFormInput = z.input<typeof profileSchema>
+export type ProfileFormValues = z.output<typeof profileSchema>

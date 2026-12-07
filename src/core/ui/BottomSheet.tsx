@@ -11,8 +11,11 @@ export function BottomSheet({
   title,
   onClose,
   footer,
+  fit,
   children,
 }: {
+  /** 내용 높이에 맞춘다 (짧은 입력 폼용). 기본은 화면 대부분을 덮는 높이 */
+  fit?: boolean
   open: boolean
   title: ReactNode
   onClose: () => void
@@ -40,7 +43,7 @@ export function BottomSheet({
   return createPortal(
     <div className={s.backdrop} onClick={onClose}>
       <div
-        className={s.sheet}
+        className={[s.sheet, fit && s.fit].filter(Boolean).join(' ')}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

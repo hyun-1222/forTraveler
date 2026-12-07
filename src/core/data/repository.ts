@@ -1,3 +1,4 @@
+import type { ImportTableResult } from './backup'
 import type { BackupFile, CreateInput, DataMode, ImportMode, RowOf, TableName, UpdateInput } from './types'
 
 /**
@@ -34,10 +35,14 @@ export interface Repository {
   currentUserId(): Promise<string>
   /** 테이블별 저장소. 행 타입 T 는 각 기능 모듈이 정의한다. */
   table<N extends TableName, T extends RowOf<N> = RowOf<N>>(name: N): TableRepository<N, T>
-  /** 사용자 데이터 전체를 백업 파일로 (3단계에서 구현) */
+  /** 사용자 데이터 전체(BACKUP_TABLES, 삭제된 행 포함)를 백업 파일로 */
   exportAll(): Promise<BackupFile>
-  /** 백업 파일 가져오기 (3단계에서 구현) */
-  importAll(file: BackupFile, mode: ImportMode): Promise<void>
+  /**
+   * 백업 파일 가져오기. merge: 기본키 기준 updated_at 최신 우선 / replace: 파일 내용으로 전체 교체.
+   * 파일이 잘못됐거나 결과가 규칙을 어기면 BackupImportError (아무것도 바꾸지 않음).
+   * 돌려주는 값: 테이블별 추가·덮어쓰기·건너뜀·삭제 건수.
+   */
+  importAll(file: BackupFile, mode: ImportMode): Promise<ImportTableResult[]>
 }
 
 /** 수정하려는 행이 그 사이 다른 곳에서 바뀐 경우 */

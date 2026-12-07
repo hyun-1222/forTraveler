@@ -1,6 +1,7 @@
+import { buildBackupFile, importResultOf, importStages, planImport, type BackupRow, type ImportTableResult } from '../backup'
 import { matchesRow, primaryKeyOf, stampCreate, stampDelete, stampUpdate } from '../common'
-import { NotFoundError, NotImplementedError, type ListOptions, type Repository, type TableRepository } from '../repository'
-import type { BackupFile, CreateInput, ImportMode, RowOf, TableName, UpdateInput } from '../types'
+import { NotFoundError, type ListOptions, type Repository, type TableRepository } from '../repository'
+import { BACKUP_TABLES, type BackupFile, type CreateInput, type ImportMode, type RowOf, type TableName, type UpdateInput } from '../types'
 import { LocalDatabase } from './db'
 
 class LocalTable<N extends TableName, T extends RowOf<N>> implements TableRepository<N, T> {
@@ -81,11 +82,32 @@ export class LocalRepo implements Repository {
     return new LocalTable<N, T>(this.db, name, () => this.currentUserId())
   }
 
-  async exportAll(): Promise<BackupFile> {
-    throw new NotImplementedError('JSON 내보내기 (3단계)')
+  /** 이 사용자의 행 전체 (삭제된 행 포함) */
+  private async userRows(table: TableName, userId: string): Promise<BackupRow[]> {
+    return (await this.db.rows(table).where('user_id').equals(userId).toArray()) as BackupRow[]
   }
 
-  async importAll(_file: BackupFile, _mode: ImportMode): Promise<void> {
-    throw new NotImplementedError('JSON 가져오기 (3단계)')
+  async exportAll(): Promise<BackupFile> {
+    const userId = await this.getUserId()
+    const tables: Partial<Record<TableName, Record<string, unknown>[]>> = {}
+    await this.db.transaction('r', BACKUP_TABLES.map((t) => this.db.rows(t)), async () => {
+      for (const table of BACKUP_TABLES) tables[table] = await this.userRows(table, userId)
+    })
+    return buildBackupFile(tables)
+  }
+
+  /** 한 트랜잭션으로 가져온다: 중간에 실패하면 아무것도 바뀌지 않는다. */
+  async importAll(file: BackupFile, mode: ImportMode): Promise<ImportTableResult[]> {
+    const userId = await this.getUserId()
+    return this.db.transaction('rw', BACKUP_TABLES.map((t) => this.db.rows(t)), async () => {
+      const existing: Partial<Record<TableName, BackupRow[]>> = {}
+      for (const table of BACKUP_TABLES) existing[table] = await this.userRows(table, userId)
+      const plans = planImport({ file, existing, mode, userId })
+      for (const { table, plan } of plans) {
+        if (plan.softDeletes.length) await this.db.rows(table).bulkPut(plan.softDeletes)
+        for (const stage of importStages(table, plan.upserts)) await this.db.rows(table).bulkPut(stage)
+      }
+      return importResultOf(plans)
+    })
   }
 }

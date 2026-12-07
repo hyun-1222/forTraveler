@@ -79,3 +79,33 @@ export const SearchIcon = () => (
     <path d="m20 20-3.5-3.5" />
   </Svg>
 )
+
+export const ChevronLeftIcon = () => (
+  <Svg>
+    <path d="m15 5-7 7 7 7" />
+  </Svg>
+)
+
+export const ChevronRightIcon = () => (
+  <Svg width="20" height="20">
+    <path d="m9 6 6 6-6 6" />
+  </Svg>
+)
+
+export const ArrowUpIcon = () => (
+  <Svg width="20" height="20">
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </Svg>
+)
+
+export const ArrowDownIcon = () => (
+  <Svg width="20" height="20">
+    <path d="M12 5v14M6 13l6 6 6-6" />
+  </Svg>
+)
+
+export const PlusIcon = () => (
+  <Svg width="20" height="20">
+    <path d="M12 5v14M5 12h14" />
+  </Svg>
+)

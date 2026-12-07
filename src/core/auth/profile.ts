@@ -37,3 +37,12 @@ export async function ensureProfile(repo: Repository, auth: AuthService, user: A
   const meta = await auth.signUpMetadata()
   return meta ? createProfile(repo, user, meta) : null
 }
+
+/** 프로필 수정 (닉네임·국적·기준통화). 기준통화를 바꿔도 이미 만든 여행은 그대로다(여행마다 base_currency 를 따로 가진다). */
+export async function updateProfile(
+  repo: Repository,
+  profile: Pick<Profile, 'user_id' | 'version'>,
+  patch: Pick<Profile, 'nickname' | 'country_code' | 'base_currency'>,
+): Promise<Profile> {
+  return profilesTable(repo).update(profile.user_id, patch, { expectedVersion: profile.version })
+}

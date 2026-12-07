@@ -20,6 +20,16 @@ export function createRepository(options: { getUserId: () => Promise<string> }):
     : new LocalRepo({ getUserId: options.getUserId })
 }
 
+export {
+  BACKUP_SCHEMA_VERSION,
+  BackupImportError,
+  backupFileName,
+  parseBackupFile,
+  summarizeBackup,
+  type BackupTableSummary,
+  type ImportTableResult,
+  type ParseBackupResult,
+} from './backup'
 export { newId, nowIso } from './common'
 export { LocalDatabase } from './local/db'
 export { LocalRepo } from './local/LocalRepo'
@@ -34,7 +44,9 @@ export {
 } from './repository'
 export { getSupabaseClient, readSupabaseEnv, type SupabaseConfig } from './supabase/client'
 export {
+  BACKUP_TABLES,
   COMMON_COLUMN_NAMES,
+  TABLE_LABELS,
   TABLE_NAMES,
   TABLE_PRIMARY_KEYS,
   type BackupFile,

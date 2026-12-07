@@ -16,12 +16,25 @@ export interface TabDefinition {
   order: number
 }
 
+/** 설정 탭 목록에 들어갈 항목. 화면은 모듈이 routes 에 직접 등록한다. */
+export interface SettingsItem {
+  /** 항목을 누르면 갈 경로 ('/settings/wallets' …) */
+  path: string
+  label: string
+  /** 항목 아래 작은 설명 */
+  description?: string
+  /** 순서 (작을수록 위). 프로필 10 · 내 지갑 20 · 지출 카테고리 30 · 백업 90 */
+  order: number
+}
+
 export interface AppModule {
   /** 모듈 이름 ('budget', 'trips' …) */
   id: string
   tabs: TabDefinition[]
   /** 하단 탭이 있는 기본 레이아웃 안에 들어갈 라우트 */
   routes: RouteObject[]
+  /** 설정 탭에 보여줄 이 모듈의 항목 */
+  settingsItems?: SettingsItem[]
   /** 가입 직후 이 모듈의 기본값을 만든다 (예: 가계부의 기본 지갑·카테고리) */
   onUserCreated?: UserCreatedHook
 }

@@ -37,6 +37,26 @@ export type PrimaryKeyOf<N extends TableName> = (typeof TABLE_PRIMARY_KEYS)[N]
 
 export const TABLE_NAMES = Object.keys(TABLE_PRIMARY_KEYS) as TableName[]
 
+/**
+ * JSON 백업에 들어가는 테이블. 새 테이블을 만들면(마이그레이션 + 위 TABLE_PRIMARY_KEYS) 여기에 한 줄 추가한다.
+ * 순서 = 가져오기 순서: 참조되는 테이블(부모)이 앞에 온다.
+ * 아직 서버에 만들지 않은 테이블을 넣으면 서버 모드 내보내기가 실패하니, 그 단계에서 추가할 것.
+ */
+export const BACKUP_TABLES: readonly TableName[] = ['profiles', 'budget_wallets', 'budget_categories']
+
+/** 화면에 보여줄 테이블 이름 (백업 미리보기 등) */
+export const TABLE_LABELS: Record<TableName, string> = {
+  profiles: '프로필',
+  trips: '여행',
+  trip_legs: '여행 구간',
+  budget_wallets: '내 지갑',
+  budget_categories: '지출 카테고리',
+  budget_trip_wallets: '여행 지갑',
+  budget_topups: '충전·환전',
+  budget_withdrawals: '인출',
+  budget_expenses: '지출',
+}
+
 /** 테이블 N 의 행 타입이 갖춰야 할 최소 모양: 공통 컬럼 + 기본키(UUID 문자열) */
 export type RowOf<N extends TableName> = CommonColumns & { [K in PrimaryKeyOf<N>]: string }
 

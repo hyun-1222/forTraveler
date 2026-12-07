@@ -1,0 +1,117 @@
+.form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* 엄지 영역: 아래쪽 주요 버튼 */
+.bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.success {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #e7f6ec;
+  color: #1d6b3a;
+  font-size: 14px;
+}
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.accountName {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.accountMeta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.summary {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.summary th,
+.summary td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+.summary td + td,
+.summary th + th {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.summary th {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.muted {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.fileInput {
+  font-size: 14px;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.choice input {
+  accent-color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+}
+.choiceText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+.choiceText strong {
+  font-size: 15px;
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--color-bg-page);
+}
+.previewTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}

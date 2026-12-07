@@ -1,0 +1,178 @@
+/* 설정 하위 화면(내 지갑, 지출 카테고리)의 목록 */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 6px 8px 6px 0;
+}
+.rowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 8px 0 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rowText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sub {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+.iconButton {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.iconButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+/* 펼침 표시처럼 누를 수 없는 아이콘 */
+.chevron {
+  width: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+.editButton {
+  flex-shrink: 0;
+}
+.emoji {
+  width: 32px;
+  font-size: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.children {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px 0;
+  background: var(--color-bg-page);
+}
+.children .row {
+  min-height: 48px;
+  padding-left: 40px;
+}
+.children .rowMain {
+  cursor: default;
+}
+.childActions {
+  display: flex;
+  gap: 8px;
+  padding: 4px 16px 4px 56px;
+}
+.count {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+/* 종류 선택 (라디오 카드) */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.choice input {
+  accent-color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+/* 아이콘 고르기 격자 */
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.iconChoice {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.iconChoice[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  outline: 1px solid var(--color-primary);
+}
+.dangerZone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+.bottomStack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
