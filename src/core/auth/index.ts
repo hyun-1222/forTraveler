@@ -1,2 +1,17 @@
-// 가입·로그인·세션 (2단계에서 구현)
-export {}
+export { AuthProvider, profileQueryKey, useAuth, useProfile } from './AuthContext'
+export { guessCountry, guessCountryFromBrowser } from './guessCountry'
+export { RequireAuth, PublicOnly } from './guards'
+export { LocalAuth, memoryStore, type KeyValueStore } from './local/LocalAuth'
+export { createProfile, ensureProfile, getProfile, profilesTable, type Profile } from './profile'
+export { authRoutes } from './routes'
+export { createAuthService, userIdGetter } from './service'
+export { signUpWithProfile, type UserCreatedHook } from './signup'
+export {
+  AuthError,
+  authErrorMessage,
+  type AuthErrorCode,
+  type AuthEvent,
+  type AuthService,
+  type AuthUser,
+  type SignUpProfileInput,
+} from './types'

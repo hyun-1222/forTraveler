@@ -77,12 +77,14 @@ class SupabaseTable<N extends TableName, T extends RowOf<N>> implements TableRep
 export class SupabaseRepo implements Repository {
   readonly mode = 'server' as const
 
-  constructor(private readonly client: SupabaseClient) {}
+  /** getUserId: 로그인한 사용자 ID (인증 서비스가 준다). 로그인 전이면 오류를 던진다. */
+  constructor(
+    private readonly client: SupabaseClient,
+    private readonly getUserId: () => Promise<string>,
+  ) {}
 
   async currentUserId(): Promise<string> {
-    const { data, error } = await this.client.auth.getUser()
-    if (error || !data.user) throw new Error('로그인이 필요합니다.')
-    return data.user.id
+    return this.getUserId()
   }
 
   table<N extends TableName, T extends RowOf<N> = RowOf<N>>(name: N): TableRepository<N, T> {

@@ -9,12 +9,20 @@ export function detectDataMode(env?: Record<string, string | undefined>): DataMo
   return readSupabaseEnv(env) ? 'server' : 'local'
 }
 
-export function createRepository(): Repository {
+/**
+ * 현재 모드의 저장소를 만든다.
+ * getUserId 는 인증 서비스가 주는 '로그인한 사용자 ID' (저장소는 인증 방식을 모른다).
+ */
+export function createRepository(options: { getUserId: () => Promise<string> }): Repository {
   const config = readSupabaseEnv()
-  return config ? new SupabaseRepo(getSupabaseClient(config)) : new LocalRepo()
+  return config
+    ? new SupabaseRepo(getSupabaseClient(config), options.getUserId)
+    : new LocalRepo({ getUserId: options.getUserId })
 }
 
 export { newId, nowIso } from './common'
+export { LocalDatabase } from './local/db'
+export { LocalRepo } from './local/LocalRepo'
 export { RepoProvider, useRepo } from './RepoContext'
 export {
   ConflictError,
@@ -24,6 +32,7 @@ export {
   type Repository,
   type TableRepository,
 } from './repository'
+export { getSupabaseClient, readSupabaseEnv, type SupabaseConfig } from './supabase/client'
 export {
   COMMON_COLUMN_NAMES,
   TABLE_NAMES,

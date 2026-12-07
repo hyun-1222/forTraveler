@@ -1,16 +1,30 @@
 import { useState } from 'react'
+import { useAuth, useProfile } from '@/core/auth'
+import { countryLabel, currencyLabel } from '@/core/i18n-geo'
 import { formatMoney, formatRate, money } from '@/core/money'
-import { Card, Computed, CountryPicker, CurrencyPicker, Page, TextField } from '@/core/ui'
+import { Button, Card, Computed, CountryPicker, CurrencyPicker, Page, TextField } from '@/core/ui'
 
 /**
  * 설정 화면. 프로필·내 지갑·카테고리·백업은 3단계에서 만든다.
- * 지금은 1단계 확인용으로 국가·통화 선택기를 임시로 놓아 둔다.
+ * 지금은 1단계 확인용 국가·통화 선택기를 임시로 두고, 맨 아래에 계정과 로그아웃을 둔다.
  */
 export default function SettingsPage() {
+  const { user, signOut } = useAuth()
+  const { data: profile } = useProfile()
+  const [signingOut, setSigningOut] = useState(false)
   const [country, setCountry] = useState<string | null>(null)
   const [countries, setCountries] = useState<string[]>([])
   const [currency, setCurrency] = useState<string | null>(null)
   const [currencies, setCurrencies] = useState<string[]>([])
+
+  const handleSignOut = async () => {
+    setSigningOut(true)
+    try {
+      await signOut() // 로그인 화면으로 자동 이동
+    } finally {
+      setSigningOut(false)
+    }
+  }
 
   return (
     <Page title="설정">
@@ -34,6 +48,22 @@ export default function SettingsPage() {
         <div>
           {formatMoney('1234.5', 'USD')} · {formatMoney('1234.5', 'JPY')} · {formatMoney('1.2345', 'KWD')}
         </div>
+      </Card>
+
+      <Card title="계정">
+        <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '6px 12px', fontSize: 14 }}>
+          <dt style={{ color: 'var(--color-muted)' }}>아이디</dt>
+          <dd style={{ margin: 0 }}>{user?.email}</dd>
+          <dt style={{ color: 'var(--color-muted)' }}>닉네임</dt>
+          <dd style={{ margin: 0 }}>{profile?.nickname ?? '-'}</dd>
+          <dt style={{ color: 'var(--color-muted)' }}>국적</dt>
+          <dd style={{ margin: 0 }}>{profile ? countryLabel(profile.country_code) : '-'}</dd>
+          <dt style={{ color: 'var(--color-muted)' }}>기준통화</dt>
+          <dd style={{ margin: 0 }}>{profile ? currencyLabel(profile.base_currency) : '-'}</dd>
+        </dl>
+        <Button variant="danger" block onClick={handleSignOut} disabled={signingOut}>
+          {signingOut ? '로그아웃하는 중…' : '로그아웃'}
+        </Button>
       </Card>
     </Page>
   )

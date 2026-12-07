@@ -1,5 +1,6 @@
 import type { AppModule } from '@/core/module'
 import { HomeIcon, ReceiptIcon, WalletIcon } from '@/core/ui'
+import { createBudgetDefaults } from './defaults'
 import ExpensesPage from './expenses/ExpensesPage'
 import HomePage from './home/HomePage'
 import WalletsPage from './wallets/WalletsPage'
@@ -17,4 +18,5 @@ export const budgetModule: AppModule = {
     { path: 'expenses', element: <ExpensesPage /> },
     { path: 'wallets', element: <WalletsPage /> },
   ],
+  onUserCreated: createBudgetDefaults,
 }

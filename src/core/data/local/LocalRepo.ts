@@ -1,24 +1,7 @@
-import { matchesRow, newId, primaryKeyOf, stampCreate, stampDelete, stampUpdate } from '../common'
+import { matchesRow, primaryKeyOf, stampCreate, stampDelete, stampUpdate } from '../common'
 import { NotFoundError, NotImplementedError, type ListOptions, type Repository, type TableRepository } from '../repository'
 import type { BackupFile, CreateInput, ImportMode, RowOf, TableName, UpdateInput } from '../types'
 import { LocalDatabase } from './db'
-
-const LOCAL_USER_KEY = 'fortraveler.local_user_id'
-
-/**
- * 로컬 모드의 사용자 ID. 가입·로그인(2단계) 전까지 이 브라우저에서 한 번 만든 UUID 를 쓴다.
- */
-export function getLocalUserId(): string {
-  try {
-    const saved = localStorage.getItem(LOCAL_USER_KEY)
-    if (saved) return saved
-    const id = newId()
-    localStorage.setItem(LOCAL_USER_KEY, id)
-    return id
-  } catch {
-    return newId()
-  }
-}
 
 class LocalTable<N extends TableName, T extends RowOf<N>> implements TableRepository<N, T> {
   constructor(
@@ -80,15 +63,16 @@ class LocalTable<N extends TableName, T extends RowOf<N>> implements TableReposi
 export class LocalRepo implements Repository {
   readonly mode = 'local' as const
   private readonly db: LocalDatabase
-  private readonly userId: string
+  private readonly getUserId: () => Promise<string>
 
-  constructor(options: { db?: LocalDatabase; userId?: string } = {}) {
+  /** getUserId: 로그인한 사용자 ID (인증 서비스가 준다). 로그인 전이면 오류를 던진다. */
+  constructor(options: { getUserId: () => Promise<string>; db?: LocalDatabase }) {
     this.db = options.db ?? new LocalDatabase()
-    this.userId = options.userId ?? getLocalUserId()
+    this.getUserId = options.getUserId
   }
 
   async currentUserId(): Promise<string> {
-    return this.userId
+    return this.getUserId()
   }
 
   table<N extends TableName, T extends RowOf<N> = RowOf<N>>(name: N): TableRepository<N, T> {
