@@ -1,0 +1,158 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 10px 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  font: inherit;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.triggerError {
+  border-color: var(--color-danger);
+}
+.triggerValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.placeholder {
+  color: var(--color-muted);
+}
+.error {
+  font-size: 13px;
+  color: var(--color-danger);
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 4px 4px 10px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: 14px;
+}
+.chipRemove {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.chipRemove svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- 시트 안 ---------- */
+.searchBox {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+.searchInput {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px; /* iOS 에서 16px 미만이면 입력 시 확대됨 */
+  color: var(--color-text);
+  outline: none;
+}
+.groupHeader {
+  position: sticky;
+  top: 61px;
+  z-index: 1;
+  margin: 0;
+  padding: 10px 16px 6px;
+  background: var(--color-bg-page);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.subgroupHeader {
+  margin: 0;
+  padding: 10px 16px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.row:active {
+  background: var(--color-bg-page);
+}
+.rowOn {
+  font-weight: 600;
+}
+.rowLabel {
+  flex: 1;
+}
+.rowMeta {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.check {
+  width: 20px;
+  height: 20px;
+  color: var(--color-primary);
+}
+.noResult {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--color-muted);
+}

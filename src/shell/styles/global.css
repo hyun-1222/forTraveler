@@ -1,0 +1,64 @@
+:root {
+  --color-bg: #e9ebef; /* 데스크톱 칼럼 바깥 */
+  --color-bg-page: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-text: #1b1d21;
+  --color-muted: #7c828c;
+  --color-computed: #8a8f98; /* 계산값 (≈) 회색 */
+  --color-border: #e2e5e9;
+  --color-primary: #2f6fed;
+  --color-primary-strong: #1f57c8;
+  --color-primary-soft: #e6eefd;
+  --color-danger: #e5484d;
+
+  --radius: 12px;
+  --tabbar-h: 60px;
+  --col-max: 480px;
+
+  font-family:
+    'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR',
+    system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+  word-break: keep-all;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* 키보드로 이동할 때만 포커스 테두리 */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

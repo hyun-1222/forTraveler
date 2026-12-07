@@ -1,0 +1,80 @@
+/* 모바일 기준 360px, 데스크톱에서는 가운데 480px 칼럼 */
+.column {
+  position: relative;
+  width: 100%;
+  max-width: var(--col-max);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 481px) {
+  .column {
+    box-shadow: 0 0 0 1px var(--color-border), 0 8px 32px rgba(15, 18, 25, 0.08);
+  }
+}
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* 탭바에 가려지지 않게 */
+  padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+}
+.main > * {
+  flex: 1;
+}
+
+.tabBar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 100%;
+  max-width: var(--col-max);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--color-muted);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabActive {
+  color: var(--color-primary);
+}
+.tabLabel {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.modeBadge {
+  position: fixed;
+  top: 6px;
+  right: max(6px, calc(50% - var(--col-max) / 2 + 6px));
+  z-index: 60;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: auto;
+  user-select: none;
+}
+.modeLocal {
+  background: #fff4d6;
+  color: #8a6100;
+}
+.modeServer {
+  background: #dff5e7;
+  color: #1d6b3a;
+}
